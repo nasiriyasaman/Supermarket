@@ -1,0 +1,67 @@
+تحویل هفتهٔ ششم — سطح اصلی، بدون بونس
+
+شاخهٔ شخصی: feat/yasaman-w6-routes
+شاخهٔ هنرجو در آکادمی: feat/info-hiding-w6-routes
+پروژهٔ شخصی: shops/yasaman
+
+Definition of Done:
+[x] shop.json با week برابر 6؛ نصب TanStack Router و Zustand.
+[x] lint برابر oxlint src --deny-warnings.
+[x] تم Zustand با persist، selector، دکمهٔ Header و data-theme روی Layout.
+[x] تم بعد از Refresh حفظ می‌شود؛ رنگ‌ها با CSS variables تغییر می‌کنند.
+[x] سبد مشترک Zustand با توابع خالص cart و ذخیره فقط از راه storage.
+[x] هیچ prop سبدی از App و اجزای وسط عبور نمی‌کند؛ تعداد و جمع محاسبه می‌شوند.
+[x] داده در useCatalog داخل hooks؛ App بدون useState و useEffect.
+[x] مسیرهای نوع‌دار در App، Register، createHashHistory، Layout و Outlet.
+[x] خانه، PLP و NotFound؛ پارامتر با useParams({ from }).
+[x] لینک مشاهده همه برای هر کاروسل، تعداد کامل و حداکثر 6 کارت در خانه.
+[x] فهرست کامل کاروسل یا دسته با همان ProductCard؛ پیام برای شناسهٔ ناشناخته.
+[x] صفحات در components/pages؛ هر فایل TS/TSX حداکثر 70 خط.
+[x] Refresh مستقیم PLP، تم و سبد مشترک، Back و Forward سالم.
+[x] check و lint بدون خطا و هشدار؛ build موفق و Console عادی پاک.
+[x] DESIGN.md با جدول مسیر، Storeها و درخت صفحه‌ها.
+[x] تصویر واقعی Profiler و بررسی hooks/props آماده است.
+[معاف طبق اعلام شما از آکادمی] check-shop.mjs و check-arch.mjs موجود نیستند؛ اجرا نشده‌اند.
+
+بونس‌ها انجام نشده‌اند: صفحهٔ محصول، search params مرتب‌سازی، memo و checkout.
+
+پاسخ‌های لازم برای توضیحات PR:
+1. راه سبد: Zustand؛ برای تم هم نصب شده، Provider اضافه نمی‌خواهد و خواندن با selector ساده است.
+2. useThemeStore() به کل store مشترک می‌شود؛ selector theme فقط تغییر همان مقدار را دنبال می‌کند.
+3. مسیرها در App.tsx هستند تا import صفحه‌ها در محل مجاز بماند. صفحه‌ها با useParams({ from })
+   پارامتر نوع‌دار می‌گیرند؛ import مستقیم App چرخهٔ زمان اجرا می‌سازد و لازم نیست.
+4. در Profiler روی PLP یک کالا افزوده شد؛ What caused this update نام Header و CartPanel را
+   نشان می‌دهد، چون شمارنده و خطوط سبد به‌روز شدند. memo اضافه نشده و بونس ادعا نشده است.
+5. آدرس آزموده‌شده پس از Refresh: http://localhost:4173/#/plp/dairy
+
+مدارک:
+evidence-week6/profiler.png
+evidence-week6/components-plp.png (پارامتر dairy و LoadState success در hooks)
+evidence-week6/components-product.png (props کارت)
+evidence-week6/typed-route-error.txt (خطای واقعی مسیر با carouselID و اصلاح آن)
+evidence-week6/home-preview.png
+evidence-week6/plp-dark-preview.png
+evidence-week6/mobile-dark.png
+evidence-week6/browser-checks.json
+
+اجرا داخل پوشهٔ دارای package.json:
+npm ci
+npm run check
+npm run lint
+npm run build
+npm run dev
+برای خروجی تولیدی: npm run preview
+
+تحویل هنرجو:
+شاخهٔ هفتهٔ ششم از نسخهٔ هفتهٔ پنجم ساخته شود و main طبق راهنمای آکادمی به‌روز و merge شود.
+هر گام کامیت جدا می‌خواهد؛ ZIP نهایی تاریخچهٔ Git را منتقل نمی‌کند. بستهٔ steps برای این کار است.
+فقط پوشهٔ پروژهٔ هنرجو تغییر کند. در چینش قبلی، پوشهٔ دارای package.json همان
+shops/info-hiding/info-hiding بود؛ فایل‌های قدیمی بیرونی index.html و style.css دست نخورند.
+api، scripts و فایل‌های ریشهٔ آکادمی را تغییر ندهید. api آکادمی باید home.json را هم داشته باشد؛
+این فایل در مخزن عمومی آکادمی و API آنلاین موجود است و داخل ZIP پروژه کپی نشده است.
+برای slug آکادمی، name مربوط به persist در useThemeStore می‌تواند info-hiding-theme شود.
+کلید قدیمی سبد حفظ شود تا سبد هفتهٔ قبل باقی بماند.
+اگر URL انتشار /shops/info-hiding/info-hiding/ است، VITE_API_URL تولیدی قبل از build برابر ../../../api باشد.
+node_modules، dist و .env.*.local کامیت نشوند.
+پس از تست، شاخه Push و PR به main آکادمی ساخته شود. چک‌لیست، پاسخ‌ها، درخت و تصویر Profiler
+در توضیحات PR قرار گیرند و لینک همان PR در فرم پرسلاین ارسال شود. PR آکادمی را خود هنرجو merge نکند.
