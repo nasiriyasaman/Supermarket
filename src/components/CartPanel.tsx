@@ -19,6 +19,5 @@ export default function CartPanel({ products, offers }: CartPanelProps) {
             </div>)}
         </div>
         <p>جمع کالاها: <strong id="cart-total" aria-live="polite">{total}</strong></p>
-        <p>مبلغ نهایی سفارش باید هنگام خرید توسط سرور تأیید شود.</p>
     </section>;
 }
